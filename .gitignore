@@ -1,0 +1,38 @@
+# Simulator / lint outputs (VCS, Verdi, SpyGlass, Verilator, ModelSim)
+simv
+simv.daidir/
+csrc/
+ucli.key
+vc_hdrs.h
+novas*
+verdiLog/
+spyglass-1/
+*.fsdb
+*.vcd
+*.wlf
+obj_dir/
+work/
+*.log
+*.jou
+*.pb
+
+# Quartus outputs
+db/
+incremental_db/
+output_files/
+qdb/
+tmp-clearbox/
+*.sof
+*.pof
+*.rbf
+*.qws
+*.bak
+
+# Editor / OS junk
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc

@@ -1,0 +1,18 @@
+#!/bin/bash
+# Compile + run with Synopsys VCS (guide: Step 5/6). Then open waveform: verdi -ssf <name>.fsdb
+# Run from this folder:  chmod +x run_vcs && ./run_vcs
+vcs \
+    -full64 \
+    -sverilog \
+    -lca \
+    -debug_access+all \
+    -kdb \
+    -timescale=1ns/100ps \
+    -l comp.log \
+    +incdir+include \
+    ./rtl/accum8.sv \
+    ./test.sv \
+    ./accum8_test_top.sv
+
+# run the simulation (generates the .fsdb waveform)
+./simv -l sim.log
