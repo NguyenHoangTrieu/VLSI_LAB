@@ -23,6 +23,7 @@ output_files/
 qdb/
 tmp-clearbox/
 *.sof
+!VLSI_LAB_1/task*/fpga_de10nano/de10nano.sof
 *.pof
 *.rbf
 *.qws

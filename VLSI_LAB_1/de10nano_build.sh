@@ -24,7 +24,8 @@ for t in "${tasks[@]}"; do
   if (cd "$w/$t/fpga_de10nano" && "$QBIN/quartus_sh" --flow compile de10nano > compile.log 2>&1); then
     grep -hE "Logic utilization|Total registers|Total pins" "$w/$t/fpga_de10nano"/de10nano.fit.summary | sed 's/^/  /'
     echo "  errors: 0  (compile OK, .sof produced)"
-    [ -n "$KEEP_SOF" ] && cp "$w/$t/fpga_de10nano/output_files/de10nano.sof" "$t/fpga_de10nano/" 2>/dev/null
+    if [ -n "$KEEP_SOF" ]; then sof=$(ls "$w/$t/fpga_de10nano"/de10nano.sof "$w/$t/fpga_de10nano"/output_files/de10nano.sof 2>/dev/null | head -1)
+      if [ -n "$sof" ]; then cp "$sof" "$t/fpga_de10nano/de10nano.sof" && echo "  kept: $t/fpga_de10nano/de10nano.sof"; else echo "  WARNING: no .sof found to keep"; rc=1; fi; fi
   else
     echo "  COMPILE FAILED"; grep -E "^Error" "$w/$t/fpga_de10nano/compile.log" | head -8; rc=1
   fi

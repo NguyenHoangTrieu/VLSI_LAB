@@ -19,6 +19,7 @@ output_files/
 qdb/
 tmp-clearbox/
 *.sof
+!task*/fpga_de10nano/de10nano.sof
 *.pof
 *.rbf
 *.qws

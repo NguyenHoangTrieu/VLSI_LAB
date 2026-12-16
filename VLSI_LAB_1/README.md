@@ -80,3 +80,28 @@ Số ở cột DE10-Nano gồm cả wrapper (bộ chia xung ở task 5 đến 7)
 - Task 7: sơ đồ trạng thái cho z = 1 ngay sau khi có 4 bit giống nhau liên tiếp, chữ trong guide nói "5 xung". Code làm theo sơ đồ trạng thái.
 - Ví dụ `always_comb` của Task 1 trong guide gõ nhầm `m=y:`, đã sửa thành `m=y;`.
 - Khối `$fsdbDumpfile/$fsdbDumpvars` chỉ bật khi biên dịch bằng VCS (macro `VCS`); simulator khác ghi `.vcd`.
+
+## Nạp DE10-Nano từ Raspberry Pi (chưa thử trên board thật)
+
+File `.sof` build sẵn nằm trong `taskN_*/fpga_de10nano/de10nano.sof` (9 file). DE10-Nano có sẵn USB-Blaster II trên board (cổng mini-USB đánh dấu "USB-Blaster II"), nối thẳng cổng USB của Pi.
+
+1. Cài openFPGALoader trên Pi (nếu `apt` không có gói thì build từ mã nguồn `github.com/trabucayre/openFPGALoader`):
+   ```
+   sudo apt install openfpgaloader
+   ```
+   Chép file luật udev `99-openfpgaloader.rules` của openFPGALoader vào `/etc/udev/rules.d/`, chạy `sudo udevadm control --reload-rules && sudo udevadm trigger`, rút cắm lại cáp USB.
+2. Chép file `.sof` từ PC sang Pi (thay `<pi>` bằng tên hoặc IP của Pi):
+   ```
+   scp "VLSI_LAB/VLSI_LAB_1/task5_counter4/fpga_de10nano/de10nano.sof" pi@<pi>:~/de10/task5.sof
+   ```
+   Hoặc trên Pi `git pull` repo này rồi dùng file trong đúng đường dẫn trên.
+3. Kiểm tra cáp thấy board:
+   ```
+   openFPGALoader -b de10nano --detect
+   ```
+4. Nạp vào SRAM của FPGA (mất khi tắt nguồn):
+   ```
+   openFPGALoader -b de10nano ~/de10/task5.sof
+   ```
+Chuyển công tắc cấu hình MSEL trên board về chế độ cho phép nạp qua JTAG nếu lệnh báo không cấu hình được; cách đặt MSEL xem manual DE10-Nano, chương 3. Cách khác: `quartus_pgm -c "DE-SoC [1-1]" -m jtag -o "p;de10nano.sof@2"` trên máy có Quartus Programmer (PC x86, không có bản cho Pi).
+Cách nối SW, KEY, LED cho từng task xem bảng "Nối chân trên DE10-Nano" ở trên.
