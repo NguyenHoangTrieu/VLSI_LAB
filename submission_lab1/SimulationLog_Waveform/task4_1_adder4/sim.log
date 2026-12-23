@@ -1,0 +1,16 @@
+Command: /home/vgustd.21726006/Documents/VLSIDesign/labs/VLSI_LAB/submission_lab1/work/task4_1_adder4/./simv -l sim.log
+Chronologic VCS simulator copyright 1991-2023
+Contains Synopsys proprietary information.
+Compiler version V-2023.12-SP2_Full64; Runtime version V-2023.12-SP2_Full64;  Dec 23 11:46 2026
+*Verdi* Loading libsscore_vcs202312.so
+FSDB Dumper for VCS, Release Verdi_V-2023.12-SP2, Linux x86_64/64bit, 05/26/2024
+(C) 1996 - 2024 by Synopsys, Inc.
+*Verdi* : Create FSDB file 'adder4.fsdb'
+*Verdi* : Begin traversing the scopes, layer (0).
+*Verdi* : End of traversing.
+TEST PASSED: adder4 (512 vectors, both methods)
+$finish at simulation time                51210
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 5121000 ps
+CPU Time:      0.280 seconds;       Data structure size:   0.0Mb
+Wed Dec 23 11:46:27 2026

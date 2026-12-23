@@ -1,0 +1,24 @@
+Command: /home/vgustd.21726006/Documents/VLSIDesign/labs/VLSI_LAB/submission_lab1/work/task1_mux2to1/./simv -l sim.log
+Chronologic VCS simulator copyright 1991-2023
+Contains Synopsys proprietary information.
+Compiler version V-2023.12-SP2_Full64; Runtime version V-2023.12-SP2_Full64;  Dec 23 11:45 2026
+*Verdi* Loading libsscore_vcs202312.so
+FSDB Dumper for VCS, Release Verdi_V-2023.12-SP2, Linux x86_64/64bit, 05/26/2024
+(C) 1996 - 2024 by Synopsys, Inc.
+*Verdi* : Create FSDB file 'mux2to1.fsdb'
+*Verdi* : Begin traversing the scopes, layer (0).
+*Verdi* : End of traversing.
+x=0, y=0, s=0 -> m=0, m_comb=0 (expected 0)
+x=0, y=0, s=1 -> m=0, m_comb=0 (expected 0)
+x=0, y=1, s=0 -> m=0, m_comb=0 (expected 0)
+x=0, y=1, s=1 -> m=1, m_comb=1 (expected 1)
+x=1, y=0, s=0 -> m=1, m_comb=1 (expected 1)
+x=1, y=0, s=1 -> m=0, m_comb=0 (expected 0)
+x=1, y=1, s=0 -> m=1, m_comb=1 (expected 1)
+x=1, y=1, s=1 -> m=1, m_comb=1 (expected 1)
+TEST PASSED: mux2to1
+$finish at simulation time                  800
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 80000 ps
+CPU Time:      0.320 seconds;       Data structure size:   0.0Mb
+Wed Dec 23 11:45:06 2026

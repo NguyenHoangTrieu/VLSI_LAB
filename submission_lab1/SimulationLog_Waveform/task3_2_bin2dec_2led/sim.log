@@ -1,0 +1,32 @@
+Command: /home/vgustd.21726006/Documents/VLSIDesign/labs/VLSI_LAB/submission_lab1/work/task3_2_bin2dec_2led/./simv -l sim.log
+Chronologic VCS simulator copyright 1991-2023
+Contains Synopsys proprietary information.
+Compiler version V-2023.12-SP2_Full64; Runtime version V-2023.12-SP2_Full64;  Dec 23 11:46 2026
+*Verdi* Loading libsscore_vcs202312.so
+FSDB Dumper for VCS, Release Verdi_V-2023.12-SP2, Linux x86_64/64bit, 05/26/2024
+(C) 1996 - 2024 by Synopsys, Inc.
+*Verdi* : Create FSDB file 'bin2dec_2led.fsdb'
+*Verdi* : Begin traversing the scopes, layer (0).
+*Verdi* : End of traversing.
+v= 0 -> M1: d1=0111111 d0=0111111 | M2: d1=0111111 d0=0111111 | expected d1=0111111 d0=0111111
+v= 1 -> M1: d1=0111111 d0=0000110 | M2: d1=0111111 d0=0000110 | expected d1=0111111 d0=0000110
+v= 2 -> M1: d1=0111111 d0=1011011 | M2: d1=0111111 d0=1011011 | expected d1=0111111 d0=1011011
+v= 3 -> M1: d1=0111111 d0=1001111 | M2: d1=0111111 d0=1001111 | expected d1=0111111 d0=1001111
+v= 4 -> M1: d1=0111111 d0=1100110 | M2: d1=0111111 d0=1100110 | expected d1=0111111 d0=1100110
+v= 5 -> M1: d1=0111111 d0=1101101 | M2: d1=0111111 d0=1101101 | expected d1=0111111 d0=1101101
+v= 6 -> M1: d1=0111111 d0=1111101 | M2: d1=0111111 d0=1111101 | expected d1=0111111 d0=1111101
+v= 7 -> M1: d1=0111111 d0=0000111 | M2: d1=0111111 d0=0000111 | expected d1=0111111 d0=0000111
+v= 8 -> M1: d1=0111111 d0=1111111 | M2: d1=0111111 d0=1111111 | expected d1=0111111 d0=1111111
+v= 9 -> M1: d1=0111111 d0=1101111 | M2: d1=0111111 d0=1101111 | expected d1=0111111 d0=1101111
+v=10 -> M1: d1=0000110 d0=0111111 | M2: d1=0000110 d0=0111111 | expected d1=0000110 d0=0111111
+v=11 -> M1: d1=0000110 d0=0000110 | M2: d1=0000110 d0=0000110 | expected d1=0000110 d0=0000110
+v=12 -> M1: d1=0000110 d0=1011011 | M2: d1=0000110 d0=1011011 | expected d1=0000110 d0=1011011
+v=13 -> M1: d1=0000110 d0=1001111 | M2: d1=0000110 d0=1001111 | expected d1=0000110 d0=1001111
+v=14 -> M1: d1=0000110 d0=1100110 | M2: d1=0000110 d0=1100110 | expected d1=0000110 d0=1100110
+v=15 -> M1: d1=0000110 d0=1101101 | M2: d1=0000110 d0=1101101 | expected d1=0000110 d0=1101101
+TEST PASSED: bin2dec_2led (16 vectors, both methods)
+$finish at simulation time                 1610
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 161000 ps
+CPU Time:      0.280 seconds;       Data structure size:   0.0Mb
+Wed Dec 23 11:46:07 2026
