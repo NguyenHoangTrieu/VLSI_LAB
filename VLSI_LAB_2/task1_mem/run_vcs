@@ -1,0 +1,27 @@
+#!/bin/bash
+# Compile + run with Synopsys VCS and the real DesignWare model. Then: verdi -ssf <name>.fsdb
+# Run from this folder:  bash run_vcs
+# If DesignWare is installed elsewhere:  DW_SIM=/path/to/dw/sim_ver bash run_vcs
+DW_SIM=${DW_SIM:-/usr/synopsys/syn/Q-2019.12-SP5/dw/sim_ver}
+[ -f "$DW_SIM/DW_ram_r_w_2c_dff.v" ] || [ -z "$SYNOPSYS" ] || DW_SIM=$SYNOPSYS/dw/sim_ver
+if [ ! -f "$DW_SIM/DW_ram_r_w_2c_dff.v" ]; then
+  echo "DW_ram_r_w_2c_dff.v not found in $DW_SIM - set DW_SIM"; exit 1
+fi
+vcs \
+    -full64 \
+    -sverilog \
+    -lca \
+    -debug_access+all \
+    -kdb \
+    -timescale=1ns/100ps \
+    -l comp.log \
+    -y "$DW_SIM" \
+    +libext+.v \
+    +incdir+"$DW_SIM" \
+    +incdir+include \
+    ./rtl/mem_2r_2w.sv \
+    ./test.sv \
+    ./mem_test_top.sv || exit 1
+
+# run the simulation (generates the .fsdb waveform)
+./simv -l sim.log
