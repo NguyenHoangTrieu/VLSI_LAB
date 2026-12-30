@@ -1,0 +1,26 @@
+# Quartus project for the core board with Cyclone IV E EP4CE6E22C8. Pins as in VRV_MCU/fpga/PINOUT.md.
+set_global_assignment -name FAMILY "Cyclone IV E"
+set_global_assignment -name DEVICE EP4CE6E22C8
+set_global_assignment -name TOP_LEVEL_ENTITY ep4ce6_top
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+set_global_assignment -name SYSTEMVERILOG_FILE ep4ce6_top.sv
+set_global_assignment -name SYSTEMVERILOG_FILE debounce.sv
+set_global_assignment -name SYSTEMVERILOG_FILE uart_report.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/proc_ctrl.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/proc_datapath.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/simple_proc.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/addr_counter.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/inst_mem.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/proc_ext.sv
+set_global_assignment -name SDC_FILE ep4ce6.sdc
+set_global_assignment -name STRATIX_DEVICE_IO_STANDARD "3.3-V LVTTL"
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS "AS INPUT TRI-STATED WITH WEAK PULL-UP"
+set_location_assignment PIN_23 -to clk_50m
+set_location_assignment PIN_88 -to rst_btn_n
+set_location_assignment PIN_24 -to key1_n
+set_location_assignment PIN_25 -to key2_n
+set_location_assignment PIN_98 -to led_n[0]
+set_location_assignment PIN_87 -to led_n[1]
+set_location_assignment PIN_112 -to uart_tx
+
+set_global_assignment -name LAST_QUARTUS_VERSION "23.1std.0 Lite Edition"

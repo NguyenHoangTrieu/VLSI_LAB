@@ -1,0 +1,19 @@
+#!/bin/bash
+# Compile + run with Synopsys VCS. Then open the waveform: verdi -ssf simple_proc.fsdb
+# Run from this folder:  bash run_vcs
+vcs \
+    -full64 \
+    -sverilog \
+    -lca \
+    -debug_access+all \
+    -kdb \
+    -timescale=1ns/100ps \
+    -l comp.log \
+    ./rtl/proc_ctrl.sv \
+    ./rtl/proc_datapath.sv \
+    ./rtl/simple_proc.sv \
+    ./test.sv \
+    ./simple_proc_test_top.sv || exit 1
+
+# run the simulation (generates the .fsdb waveform)
+./simv -l sim.log

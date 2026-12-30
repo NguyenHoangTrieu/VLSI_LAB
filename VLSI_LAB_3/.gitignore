@@ -1,0 +1,17 @@
+# VCS / Verdi / Spyglass / Verilator outputs
+simv
+simv.daidir/
+csrc/
+ucli.key
+vc_hdrs.h
+novas*
+verdiLog/
+spyglass-1/
+*.fsdb
+*.vcd
+*.log
+obj_dir/
+# Quartus
+db/
+incremental_db/
+output_files/
